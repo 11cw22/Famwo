@@ -512,7 +512,112 @@ function normalize(d){
 var data=normalize(Store.load());
 var weekStart=mondayOf(new Date());
 var flags={toToday:true};
-function save(){Store.save(data)}
+function save(){Store.save(data);syncPush()}
+
+/* ---------- Abgleich (Firebase Firestore) ---------- */
+var SY={code:null,fire:null,live:{},last:{},lastDone:{},unsub:[],applying:false,status:'aus',err:'',joining:false,rt:null,dev:''};
+try{SY.code=localStorage.getItem('familienwoche-sync')||null;SY.dev=localStorage.getItem('familienwoche-dev')||'';if(!SY.dev){SY.dev=Math.random().toString(36).slice(2,10);localStorage.setItem('familienwoche-dev',SY.dev)}}catch(e){}
+var PARTS=['people','entries','routines','friends','places','settings'];
+function partJson(p){
+  if(p==='settings'){var st=Object.assign({},data.settings);delete st.theme;delete st.lastBackup;return JSON.stringify(st)}
+  return JSON.stringify(data[p]);
+}
+function fmtCode(c){return String(c||'').toUpperCase().replace(/(.{4})(?=.)/g,'$1-')}
+function cleanCode(c){return String(c||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+function newCode(){
+  var a='abcdefghjkmnpqrstuvwxyz23456789',o='',b=new Uint8Array(24);
+  try{crypto.getRandomValues(b)}catch(e){for(var i=0;i<24;i++)b[i]=Math.floor(Math.random()*256)}
+  for(var j=0;j<24;j++)o+=a[b[j]%a.length];
+  return o;
+}
+function syncRef(name){return SY.fire.doc(SY.fire.db,'familien',SY.code,'teile',name)}
+function syncText(){
+  if(!SY.code)return 'aus';
+  if(!SY.fire)return 'wartet auf Verbindung zum Dienst …';
+  if(SY.err)return SY.err;
+  var all=PARTS.concat(['done']).every(function(p){return SY.live[p]});
+  return all?'verbunden, alles aktuell':'verbindet …';
+}
+function syncErr(e){
+  var c=e&&e.code||'';
+  SY.err=c==='permission-denied'?'Keine Berechtigung. Bitte die Firestore-Regeln prüfen.':(c==='unavailable'?'Gerade offline. Der Abgleich holt alles nach.':'Fehler beim Abgleich ('+(c||'unbekannt')+')');
+  if(c==='unavailable')SY.err='';
+}
+function scheduleRender(){
+  if(SY.rt)return;
+  SY.rt=setTimeout(function(){SY.rt=null;if(drag||modalOpen()||document.hidden){scheduleRender();return}render()},300);
+}
+function syncPush(){
+  if(!SY.fire||!SY.code||SY.applying)return;
+  PARTS.forEach(function(p){
+    if(!SY.live[p])return;
+    var j=partJson(p);
+    if(SY.last[p]===j)return;
+    SY.last[p]=j;
+    SY.fire.setDoc(syncRef(p),{json:j,t:Date.now(),by:SY.dev}).catch(syncErr);
+  });
+  if(SY.live.done){
+    var upd={},n=0;
+    Object.keys(data.done).forEach(function(k){var j=JSON.stringify(data.done[k]);if(SY.lastDone[k]!==j){upd[k]=data.done[k];SY.lastDone[k]=j;n++}});
+    Object.keys(SY.lastDone).forEach(function(k){if(!data.done[k]){upd[k]=SY.fire.deleteField();delete SY.lastDone[k];n++}});
+    if(n)SY.fire.setDoc(syncRef('done'),{m:upd},{merge:true}).catch(syncErr);
+  }
+}
+function applyPart(p,j){
+  SY.applying=true;
+  try{
+    var v=JSON.parse(j);
+    if(p==='settings'){var keep={theme:data.settings.theme,lastBackup:data.settings.lastBackup};data.settings=Object.assign({},v,keep)}
+    else if(Array.isArray(v))data[p]=v;
+    SY.last[p]=j;
+    Store.save(data);
+  }catch(e){}
+  SY.applying=false;
+  scheduleRender();
+}
+function syncStop(){
+  SY.unsub.forEach(function(u){try{u()}catch(e){}});
+  SY.unsub=[];SY.live={};SY.last={};SY.lastDone={};
+}
+function syncStart(){
+  syncStop();
+  if(!SY.fire||!SY.code)return;
+  SY.err='';
+  var first=true;
+  PARTS.forEach(function(p){
+    SY.unsub.push(SY.fire.onSnapshot(syncRef(p),function(snap){
+      if(snap.exists()){
+        var r=snap.data()||{};
+        if(typeof r.json==='string'&&r.json!==partJson(p)&&!snap.metadata.hasPendingWrites)applyPart(p,r.json);
+        else if(typeof r.json==='string')SY.last[p]=r.json;
+        SY.live[p]=true;
+      }else if(!snap.metadata.fromCache){
+        if(SY.joining&&p==='people'){
+          syncStop();SY.code=null;SY.joining=false;
+          try{localStorage.removeItem('familienwoche-sync')}catch(e){}
+          toast('Diesen Familiencode gibt es nicht. Bitte noch einmal prüfen.');
+          return;
+        }
+        SY.live[p]=true;SY.last[p]=null;syncPush();
+      }
+      if(p==='people'&&snap.exists())SY.joining=false;
+    },syncErr));
+  });
+  SY.unsub.push(SY.fire.onSnapshot(syncRef('done'),function(snap){
+    if(snap.exists()){
+      var m=(snap.data()||{}).m||{};
+      if(!snap.metadata.hasPendingWrites){
+        SY.applying=true;data.done=m;SY.lastDone={};
+        Object.keys(m).forEach(function(k){SY.lastDone[k]=JSON.stringify(m[k])});
+        Store.save(data);SY.applying=false;scheduleRender();
+      }
+      SY.live.done=true;
+    }else if(!snap.metadata.fromCache){
+      SY.live.done=true;SY.lastDone={};syncPush();
+    }
+  },syncErr));
+}
+window.FWApp={ready:function(f){SY.fire=f;if(SY.code)syncStart()}};
 function person(id){return data.people.filter(function(p){return p.id===id})[0]}
 function friendById(id){return data.friends.filter(function(f){return f.id===id})[0]}
 function todayS(){return ds(new Date())}
@@ -818,7 +923,7 @@ function render(){
       (tf.length?tp.map(frw).join('')+(tp.length&&ta.length?'<span class="sep"></span>':'')+ta.map(frw).join(''):'<div class="empty">Noch keine Bilder. Die Eltern können sie anlegen.</div>')+
       '</div></aside>';
   }
-  if(!kid)h+='<p class="foot">'+(storageOk?'Die Daten liegen nur auf diesem Gerät. '+backupAge()+' (Einstellungen → Sicherung)':'Speichern ist auf diesem Gerät gerade nicht möglich. Änderungen gehen beim Schließen verloren.')+' Ferien: Niedersachsen laut Erlass des Kultusministeriums, hinterlegt bis Januar 2029. Feiertage werden berechnet.</p>';
+  if(!kid)h+='<p class="foot">'+(storageOk?'Die Daten liegen nur auf diesem Gerät. '+backupAge()+(SY.code?' Abgleich: '+syncText()+'.':' (Einstellungen → Sicherung)'):'Speichern ist auf diesem Gerät gerade nicht möglich. Änderungen gehen beim Schließen verloren.')+' Ferien: Niedersachsen laut Erlass des Kultusministeriums, hinterlegt bis Januar 2029. Feiertage werden berechnet.</p>';
   app.innerHTML=h;
   var sc2=$('.week');
   if(sc2){
@@ -1240,6 +1345,12 @@ function openSettings(){
       '<div class="fld"><span class="lbl">Darstellung</span><div class="seg">'+[['light','Hell'],['dark','Dunkel'],['auto','Automatisch']].map(function(t){return '<button type="button" data-m="theme" data-v="'+t[0]+'" aria-pressed="'+(((data.settings.theme)||'light')===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>'+
       '<div class="fld"><label for="s-pin">PIN für die Eltern-Ansicht (4 Ziffern, leer = keine)</label><input id="s-pin" inputmode="numeric" maxlength="4" value="'+esc(st.pin)+'"></div>'+
       '<div class="mbtns" style="margin-bottom:16px"><button type="button" class="btn" data-m="pinsave">PIN speichern</button></div>'+
+      '<div class="fld"><span class="lbl">Abgleich mit anderen Geräten</span>'+
+        (SY.code
+          ?'<p class="hint">Status: '+esc(syncText())+'</p><p class="hint">Familiencode. Gib ihn nur in der Familie weiter und trage ihn auf den anderen Geräten ein:</p><input readonly id="s-code" value="'+esc(fmtCode(SY.code))+'" aria-label="Familiencode"><div class="mbtns"><button type="button" class="btn danger" data-m="syncoff">'+(st.confirm==='soff'?'Wirklich beenden?':'Abgleich auf diesem Gerät beenden')+'</button></div>'
+          :(SY.fire
+            ?'<p class="hint">Hier startest du den Abgleich. Auf dem ersten Gerät erzeugst du einen Familiencode, auf allen anderen gibst du ihn ein.</p><div class="mbtns"><button type="button" class="btn pri" data-m="syncnew">'+(st.confirm==='snew'?'Wirklich starten? Die Daten dieses Geräts werden hochgeladen.':'Abgleich starten (erstes Gerät)')+'</button></div><label class="lbl" for="s-join">Oder: Familiencode eines anderen Geräts eingeben</label><input id="s-join" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-…" value="'+esc(st.join||'')+'"><div class="mbtns"><button type="button" class="btn" data-m="syncjoin">'+(st.confirm==='sjoin'?'Wirklich verbinden? Die Daten dieses Geräts werden ersetzt.':'Mit Code verbinden')+'</button></div>'
+            :'<p class="hint">Der Abgleich ist gerade nicht verfügbar (kein Internet, oder der Dienst wurde nicht geladen). Lade die Seite neu.</p>'))+'</div>'+
       '<div class="fld"><span class="lbl">Sicherung</span><p class="hint">Die Daten liegen nur auf diesem Gerät. '+backupAge()+' Speichere die Sicherung als Datei in iCloud Drive und spiele sie auf einem anderen Gerät wieder ein.</p>'+
         '<div class="mbtns">'+(DL?'<button type="button" class="btn pri" data-m="savefile">Sicherung als Datei speichern</button>':'')+'<button type="button" class="btn" data-m="export">'+(DL?'Als Text anzeigen':'Sicherung als Text anzeigen')+'</button></div>'+
         (st.exp?'<textarea id="s-exp" readonly>'+esc(backupText())+'</textarea><div class="mbtns"><button type="button" class="btn" data-m="copy">Kopieren</button></div>':'')+
@@ -1255,6 +1366,7 @@ function openSettings(){
   sheet.addEventListener('input',function(e){
     if(e.target.id==='s-pin')st.pin=e.target.value.replace(/\D/g,'').slice(0,4);
     if(e.target.id==='s-imp'){st.imp=e.target.value;st.confirm=''}
+    if(e.target.id==='s-join')st.join=e.target.value;
   });
   sheet.addEventListener('change',function(e){
     if(e.target.id!=='s-file'||!e.target.files||!e.target.files[0])return;
@@ -1267,13 +1379,30 @@ function openSettings(){
     var b=e.target.closest('[data-m]');if(!b)return;
     var m=b.dataset.m;
     if(m==='cancel')return closeModal();
-    if(m!=='import'&&m!=='clear'&&m!=='reseed')st.confirm='';
+    if(m!=='import'&&m!=='clear'&&m!=='reseed'&&m!=='syncnew'&&m!=='syncjoin'&&m!=='syncoff')st.confirm='';
     if(m==='theme'){data.settings.theme=b.dataset.v;save();applyTheme();draw()}
     else if(m==='pic'){var k=person(b.dataset.v);k.pictureOnly=!k.pictureOnly;save();render();draw()}
     else if(m==='sch'){var k2=person(b.dataset.v);k2.showSchool=!k2.showSchool;save();render();draw()}
     else if(m==='pinsave'){
       if(st.pin&&st.pin.length!==4){st.msg='Die PIN braucht genau 4 Ziffern.';draw();return}
       data.settings.pin=st.pin;save();st.msg=st.pin?'PIN gespeichert.':'PIN entfernt.';draw();
+    }
+    else if(m==='syncnew'){
+      if(st.confirm!=='snew'){st.confirm='snew';draw();return}
+      st.confirm='';SY.code=newCode();try{localStorage.setItem('familienwoche-sync',SY.code)}catch(_){}
+      SY.joining=false;syncStart();st.msg='Abgleich gestartet. Notiere dir den Familiencode und trage ihn auf den anderen Geräten ein.';draw();
+    }
+    else if(m==='syncjoin'){
+      var cc=cleanCode(st.join);
+      if(cc.length<20){st.msg='Der Code ist zu kurz. Bitte komplett eingeben.';st.confirm='';draw();return}
+      if(st.confirm!=='sjoin'){st.confirm='sjoin';draw();return}
+      st.confirm='';SY.code=cc;try{localStorage.setItem('familienwoche-sync',cc)}catch(_){}
+      SY.joining=true;syncStart();st.msg='Verbinde … Die Daten erscheinen gleich auf diesem Gerät.';draw();
+    }
+    else if(m==='syncoff'){
+      if(st.confirm!=='soff'){st.confirm='soff';draw();return}
+      st.confirm='';syncStop();SY.code=null;try{localStorage.removeItem('familienwoche-sync')}catch(_){}
+      st.msg='Der Abgleich ist auf diesem Gerät beendet. Die Daten bleiben hier erhalten.';draw();
     }
     else if(m==='savefile'){
       var d0=new Date(),fn='Familienwoche-Sicherung-'+ds(d0)+'.json';
@@ -1436,4 +1565,24 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&!mo
 applyTheme();
 render();
 })();
+</script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,setDoc,onSnapshot,deleteField} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig={
+  apiKey:"AIzaSyDKJD3s_IAJlv3ZkJWF6N-enOLJ7IaDRc4",
+  authDomain:"familienwohnung-11cw22.firebaseapp.com",
+  projectId:"familienwohnung-11cw22",
+  storageBucket:"familienwohnung-11cw22.firebasestorage.app",
+  messagingSenderId:"46473171558",
+  appId:"1:46473171558:web:cd9032b79e4b4c778093a7"
+};
+try{
+  const app=initializeApp(firebaseConfig);
+  let db;
+  try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}
+  catch(e){db=initializeFirestore(app,{})}
+  window.FWApp&&window.FWApp.ready({db,doc,setDoc,onSnapshot,deleteField});
+}catch(e){console.warn('Abgleich nicht verfügbar',e)}
 </script>
