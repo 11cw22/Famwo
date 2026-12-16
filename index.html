@@ -386,8 +386,8 @@ var DOW=['Mo','Di','Mi','Do','Fr','Sa','So'];
 var DOWL=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 var MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 var ICONG=[
- ['Haushalt',['🧸','📦','🧺','🍽️','🗑️','🛏️','🧹','🧽','🧼','🪣','♻️','👕','🧦','👟','x:spuel','x:sauger','x:leine']],
- ['Garten und draußen',['🍂','🌿','🪴','🌱','🌳','❄️','🚲','🛹','🛴','x:harke']],
+ ['Haushalt',['🧸','📦','🧺','🍽️','🗑️','🛏️','🧹','🧽','🧼','🪣','♻️','👕','🧦','👟','x:tischdecken','x:abraeumen','x:spuel','x:sauger','x:leine','x:tonne']],
+ ['Garten und draußen',['🍂','🌿','🪴','🌱','🌳','❄️','🚲','🛹','🛴','x:harke','x:holz']],
  ['Körper und Alltag',['🪥','🦷','🚿','🧴','🧢','🧥','🥾','🌙','☀️','📖','🥣','🥪','🧃','🍎','🥛','x:flasche','x:brush','x:brille']],
  ['Schule und Lernen',['📚','✏️','🎒','🏫','🎨','🎹','🎵','🎸','🥁','🧩','🎲','✂️']],
  ['Sport und Freizeit',['🩰','🤸','⚽','🤾','🏊','🏀','🎾','🏐','🏃','🏒','🥅','🤽','⛸️','🥋','🧘','🛝','🎂','💃','🍿','🎬','🎉','🍕','🍦','🎢','🎡','🦒']],
@@ -506,7 +506,11 @@ CUSTOM.spuel='<svg viewBox="0 0 100 100"><rect x="12" y="8" width="76" height="8
 CUSTOM.sauger='<svg viewBox="0 0 100 100"><rect x="38" y="8" width="8" height="34" rx="4" fill="#5E6678" transform="rotate(-18 42 25)"/><path d="M44 44 Q64 38 70 56" fill="none" stroke="#5E6678" stroke-width="6" stroke-linecap="round"/><rect x="16" y="52" width="68" height="30" rx="15" fill="#D94F86"/><circle cx="32" cy="86" r="9" fill="#33384A"/><circle cx="68" cy="86" r="9" fill="#33384A"/><circle cx="32" cy="86" r="3.5" fill="#C9CED8"/><circle cx="68" cy="86" r="3.5" fill="#C9CED8"/><rect x="48" y="58" width="22" height="8" rx="4" fill="#F29BBF"/></svg>';
 CUSTOM.leine='<svg viewBox="0 0 100 100"><path d="M3 18 Q50 34 97 18" fill="none" stroke="#7B8499" stroke-width="3"/><path d="M14 24 L28 28 L30 38 L38 40 L38 30 L52 33 L50 74 L22 70 L24 40 L12 36Z" fill="#4FA3E0"/><path d="M54 33 L82 26 L84 74 L58 78Z" fill="#E86A92"/><rect x="31" y="22" width="5" height="12" rx="2" fill="#F0B03A"/><rect x="56" y="24" width="5" height="12" rx="2" fill="#F0B03A"/><rect x="78" y="20" width="5" height="12" rx="2" fill="#F0B03A"/></svg>';
 CUSTOM.harke='<svg viewBox="0 0 100 100"><g transform="rotate(35 50 50)"><rect x="46" y="2" width="8" height="64" rx="4" fill="#B8742E"/><rect x="22" y="62" width="56" height="8" rx="4" fill="#7B8499"/><path d="M26 68 V92 M38 68 V94 M50 68 V94 M62 68 V94 M74 68 V92" stroke="#7B8499" stroke-width="5" stroke-linecap="round"/></g></svg>';
-var CUSTOMNAME={brush:'Haarbürste',brille:'Brille',korb:'Einkaufskorb',flasche:'Sportflasche',spuel:'Spülmaschine',sauger:'Staubsauger',leine:'Wäsche aufhängen',harke:'Harke'};
+CUSTOM.tonne='<svg viewBox="0 0 100 100"><rect x="2" y="84" width="96" height="12" rx="3" fill="#8A8F9C"/><path d="M8 90 H20 M32 90 H44 M56 90 H68 M80 90 H92" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M24 30 H66 L62 80 Q62 84 58 84 H32 Q28 84 28 80Z" fill="#3F8F5B"/><rect x="20" y="20" width="50" height="12" rx="5" fill="#2F6F46"/><path d="M70 24 H86" stroke="#6B7280" stroke-width="5" stroke-linecap="round"/><path d="M36 40 V76 M46 40 V76 M56 40 V76" stroke="#2F6F46" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="86" r="6" fill="#33384A"/><circle cx="58" cy="86" r="6" fill="#33384A"/><circle cx="34" cy="86" r="2" fill="#C9CED8"/><circle cx="58" cy="86" r="2" fill="#C9CED8"/><path d="M78 56 H94 M88 50 L94 56 L88 62" fill="none" stroke="#EF9F27" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+CUSTOM.holz='<svg viewBox="0 0 100 100"><path d="M10 40 L26 22" stroke="#8A5522" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="30" r="9" fill="#D9A06F" stroke="#8A5522" stroke-width="3"/><circle cx="40" cy="30" r="4" fill="none" stroke="#8A5522" stroke-width="2"/><circle cx="58" cy="26" r="9" fill="#C98E62" stroke="#8A5522" stroke-width="3"/><circle cx="58" cy="26" r="4" fill="none" stroke="#8A5522" stroke-width="2"/><circle cx="76" cy="30" r="9" fill="#D9A06F" stroke="#8A5522" stroke-width="3"/><circle cx="76" cy="30" r="4" fill="none" stroke="#8A5522" stroke-width="2"/><path d="M18 36 H92 L86 76 Q85 80 81 80 H29 Q25 80 24 76Z" fill="#B8742E"/><path d="M18 36 H92" stroke="#7A4A1C" stroke-width="5" stroke-linecap="round"/><path d="M34 44 L36 74 M50 44 V76 M66 44 V76 M80 44 L78 74 M24 56 H88 M26 68 H86" stroke="#8A5522" stroke-width="3.5" stroke-linecap="round"/><circle cx="34" cy="88" r="8" fill="#33384A"/><circle cx="76" cy="88" r="8" fill="#33384A"/><circle cx="34" cy="88" r="3" fill="#C9CED8"/><circle cx="76" cy="88" r="3" fill="#C9CED8"/></svg>';
+CUSTOM.tischdecken='<svg viewBox="0 0 100 100"><rect x="4" y="66" width="92" height="12" rx="4" fill="#B8742E"/><path d="M12 78 V94 M88 78 V94" stroke="#8A5522" stroke-width="6" stroke-linecap="round"/><ellipse cx="50" cy="60" rx="26" ry="8" fill="#fff" stroke="#9AA3B2" stroke-width="3"/><ellipse cx="50" cy="59" rx="15" ry="4.5" fill="#EAF3FB" stroke="#C5CCD8" stroke-width="2"/><path d="M12 30 V56 M7 30 V40 Q7 44 12 44 Q17 44 17 40 V30" fill="none" stroke="#6B7280" stroke-width="3" stroke-linecap="round"/><path d="M88 56 V30 Q96 34 94 46 Q93 50 88 50" fill="#9AA3B2" stroke="#6B7280" stroke-width="3" stroke-linejoin="round"/><path d="M50 8 L52 12 L56 12.5 L53 15.5 L54 19.5 L50 17.5 L46 19.5 L47 15.5 L44 12.5 L48 12Z" fill="#EF9F27"/></svg>';
+CUSTOM.abraeumen='<svg viewBox="0 0 100 100"><rect x="6" y="78" width="88" height="10" rx="5" fill="#8A8F9C"/><path d="M6 80 L2 70 M94 80 L98 70" stroke="#6B7280" stroke-width="5" stroke-linecap="round"/><ellipse cx="38" cy="72" rx="26" ry="6" fill="#fff" stroke="#9AA3B2" stroke-width="3"/><ellipse cx="38" cy="62" rx="24" ry="6" fill="#EAF3FB" stroke="#9AA3B2" stroke-width="3"/><ellipse cx="38" cy="52" rx="22" ry="6" fill="#fff" stroke="#9AA3B2" stroke-width="3"/><path d="M72 78 V54 H90 V78Z" fill="#CFE8FA" stroke="#9AA3B2" stroke-width="3" stroke-linejoin="round"/><path d="M72 62 H90" stroke="#9AA3B2" stroke-width="2"/><path d="M38 6 V32 M30 24 L38 32 L46 24" fill="none" stroke="#1D9E75" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ var CUSTOMNAME={brush:'Haarbürste',brille:'Brille',korb:'Einkaufskorb',flasche:'Sportflasche',spuel:'Spülmaschine',sauger:'Staubsauger',leine:'Wäsche aufhängen',harke:'Harke',tonne:'Mülltonne an die Straße',holz:'Holzkorb',tischdecken:'Tisch decken',abraeumen:'Tisch abräumen'};
 function icn(x){
   x=x||'';
   if(x.indexOf('x:')===0&&CUSTOM[x.slice(2)])return '<span class="svgi">'+CUSTOM[x.slice(2)]+'</span>';
@@ -816,9 +820,21 @@ function derived(date){
   return out;
 }
 function findEntry(id,date){return derived(date).filter(function(x){return x.id===id})[0]||data.entries.filter(function(x){return x.id===id})[0]}
+function rotPerson(e,date){
+  var n=e.who.length,dd=Math.round((parse(date)-parse(e.anchor||date))/86400000);
+  return e.who[(((e.rot0||0)+dd)%n+n)%n];
+}
 function itemsFor(date){
   var w=wdx(parse(date)), ids=visiblePeople().map(function(p){return p.id}), out=[];
   data.entries.concat(derived(date)).forEach(function(e){
+    if(e.share&&e.who&&e.who.length&&!e.derived){
+      if(!occurs(e,date,w))return;
+      var list=e.share==='rot'?[rotPerson(e,date)]:e.who;
+      list.forEach(function(pid){
+        if(ids.indexOf(pid)>-1)out.push({t:'e',o:Object.assign({},e,{personId:pid}),rank:e.time?1:2,key:e.time||'99'});
+      });
+      return;
+    }
     if(ids.indexOf(e.personId)>-1&&(e.derived||occurs(e,date,w)))out.push({t:'e',o:e,rank:e.time?1:2,key:e.time||'99'});
   });
   data.routines.forEach(function(r){
@@ -843,6 +859,7 @@ function floatPts(ev,n){
 function toggleEntry(e,date,ev){
   if(!canTick(date,e.personId))return;
   var k=ekey(e.id,date);
+  if(e.share&&data.done[k]&&data.done[k].p!==e.personId&&data.ui.mode!=='eltern'){toast('Das hat schon '+(person(data.done[k].p)||{name:'jemand'}).name+' gemacht');return}
   if(data.done[k])delete data.done[k];
   else{data.done[k]={at:Date.now(),pts:e.points||0,p:e.personId};floatPts(ev,e.points)}
   save();render();
@@ -909,8 +926,8 @@ function tileHTML(it,date,kid,pic){
   var smallS=small.length?'<small>'+small.join(' · ')+'</small>':'';
   var text='<span class="tt">'+(pic?'':'<b>'+esc(e.title)+'</b>')+smallS+'</span>';
   var act=kid?(isTask&&tick?'tick':''):'edit';
-  main='<button class="tm" '+(act?'data-act="'+act+'" ':'disabled ')+'data-id="'+e.id+'" data-date="'+date+'" aria-label="'+esc(e.title)+(e.time?', '+e.time:'')+'"><span class="ico">'+icn(e.icon)+'</span>'+text+'</button>';
-  var ck=isTask?'<button class="ck" '+(tick?'':'disabled ')+'data-act="tick" data-id="'+e.id+'" data-date="'+date+'" aria-pressed="'+done+'" aria-label="'+esc(e.title)+' erledigt">'+SVG.check+'</button>':'';
+  main='<button class="tm" '+(act?'data-act="'+act+'" ':'disabled ')+'data-id="'+e.id+'" data-pid="'+e.personId+'" data-date="'+date+'" aria-label="'+esc(e.title)+(e.time?', '+e.time:'')+'"><span class="ico">'+icn(e.icon)+'</span>'+text+'</button>';
+  var ck=isTask?'<button class="ck" '+(tick?'':'disabled ')+'data-act="tick" data-id="'+e.id+'" data-pid="'+e.personId+'" data-date="'+date+'" aria-pressed="'+done+'" aria-label="'+esc(e.title)+' erledigt">'+SVG.check+'</button>':'';
   return '<div class="tile p-'+pp.id+(done?' done':'')+(pic?' pic':'')+'">'+main+ck+'</div>';
 }
 function isDone(it,date){
@@ -924,8 +941,8 @@ function miniHTML(it,date,kid,pic){
     return '<div class="mini p-'+o.personId+(pic?' pic':'')+'"><button class="mm" data-act="routine" data-id="'+o.id+'" data-date="'+date+'" aria-label="'+esc(o.name)+', erledigt"><span class="mi">'+ic+'</span>'+(pic?'':'<span class="mt">'+esc(o.name)+'</span>')+'</button></div>';
   }
   var tick=canTick(date,o.personId),act=kid?(tick?'tick':''):'edit';
-  return '<div class="mini p-'+o.personId+(pic?' pic':'')+'"><button class="mm" '+(act?'data-act="'+act+'" ':'disabled ')+'data-id="'+o.id+'" data-date="'+date+'" aria-label="'+esc(o.title)+', erledigt'+(kid&&tick?'. Antippen zum Zurücknehmen':'')+'"><span class="mi">'+icn(o.icon)+'</span>'+(pic?'':'<span class="mt">'+esc(o.title)+'</span>')+'</button>'+
-    (kid?'<span class="mc">'+SVG.check+'</span>':(tick?'<button class="mu" data-act="tick" data-id="'+o.id+'" data-date="'+date+'" aria-label="Wieder öffnen">Zurück</button>':''))+'</div>';
+  return '<div class="mini p-'+o.personId+(pic?' pic':'')+'"><button class="mm" '+(act?'data-act="'+act+'" ':'disabled ')+'data-id="'+o.id+'" data-pid="'+o.personId+'" data-date="'+date+'" aria-label="'+esc(o.title)+', erledigt'+(kid&&tick?'. Antippen zum Zurücknehmen':'')+'"><span class="mi">'+icn(o.icon)+'</span>'+(pic?'':'<span class="mt">'+esc(o.title)+'</span>')+'</button>'+
+    (o.share&&data.done[ekey(o.id,date)]&&data.done[ekey(o.id,date)].p!==o.personId?'<span class="mc" style="background:none;width:34px;height:34px">'+icn('p:'+data.done[ekey(o.id,date)].p)+'</span>':'')+(kid&&!(o.share&&data.done[ekey(o.id,date)]&&data.done[ekey(o.id,date)].p!==o.personId)?'<span class="mc">'+SVG.check+'</span>':(!kid&&tick?'<button class="mu" data-act="tick" data-id="'+o.id+'" data-pid="'+o.personId+'" data-date="'+date+'" aria-label="Wieder öffnen">Zurück</button>':''))+'</div>';
 }
 SVG.pin='<svg class="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
 SVG.clock='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
@@ -1147,8 +1164,8 @@ function openEntry(entry,presetDate,occ){
   var sheet=openModal();
   var mode=data.ui.mode;
   var f=entry?{kind:entry.kind,title:entry.title,icon:entry.icon,persons:[entry.personId],time:entry.time||'',end:entry.end||'',place:entry.place||'',school:!!entry.schoolOnly,points:entry.points||0,todos:(entry.todos||[]).map(function(t){return {t:t.t,before:!!t.before}}),
-      scope:(occ&&entry.days&&entry.days.length)?'one':'all',occ:occ||null,repeat:!!(entry.days&&entry.days.length),days:(entry.days||[]).slice(),date:entry.date||(occ&&entry.days&&entry.days.length?occ:entry.start)||todayS(),pick:false,confirm:false,touched:true}
-    :{scope:'all',occ:null,kind:'aufgabe',title:'',icon:'🧸',todos:[],persons:mode==='eltern'?[]:[mode],time:'',end:'',place:'',school:false,points:1,repeat:false,days:[],date:presetDate||todayS(),pick:false,confirm:false,touched:false};
+      scope:(occ&&entry.days&&entry.days.length)?'one':'all',occ:occ||null,repeat:!!(entry.days&&entry.days.length),days:(entry.days||[]).slice(),date:entry.date||(occ&&entry.days&&entry.days.length?occ:entry.start)||todayS(),pick:false,confirm:false,touched:true,share:entry.share||null,rot0:(entry.share==='rot'&&entry.who?rotPerson(entry,todayS()):null)}
+    :{scope:'all',occ:null,kind:'aufgabe',title:'',icon:'🧸',todos:[],persons:mode==='eltern'?[]:[mode],time:'',end:'',place:'',school:false,points:1,repeat:false,days:[],date:presetDate||todayS(),pick:false,confirm:false,touched:false,share:null,rot0:null};
   function one(){return f.scope==='one'}
   function soft(){var sv=$('[data-m=save]',sheet);if(sv)sv.disabled=!can();var w=$('#e-warn',sheet);if(w)w.hidden=!timeBad()}
   function timeBad(){return f.kind==='termin'&&f.end&&f.time&&f.end<f.time}
@@ -1163,6 +1180,9 @@ function openEntry(entry,presetDate,occ){
       '<div class="fld"><label for="e-title">Titel</label><input id="e-title" maxlength="40" value="'+esc(f.title)+'" placeholder="z. B. Tanzen oder Aufräumen"></div>'+
       '<div class="fld"><span class="lbl">Symbol</span><div><button type="button" class="iconbtn" data-m="pick" aria-label="Symbol wählen">'+icn(f.icon)+'</button></div>'+(f.pick?iconGrid(f.icon):'')+'</div>'+
       '<div class="fld"><span class="lbl">'+(entry?'Für wen':'Für wen (mehrere möglich)')+'</span><div class="chips">'+chips+'</div></div>'+
+      (f.kind==='aufgabe'?'<div class="fld"><span class="lbl">Oder gemeinsam für die Kinder</span><div class="seg"><button type="button" data-m="share" data-v="first" aria-pressed="'+(f.share==='first')+'">Beide, wer zuerst</button><button type="button" data-m="share" data-v="rot" aria-pressed="'+(f.share==='rot')+'">Abwechselnd</button></div>'+
+        (f.share==='first'?'<span class="hint">Die Aufgabe steht bei beiden Kindern. Wer sie zuerst abhakt, bekommt die Sterne.</span>':'')+
+        (f.share==='rot'?'<span class="lbl" style="margin-top:8px">Heute dran</span><div class="seg">'+data.people.filter(function(p){return p.role==='kind'}).map(function(k){return '<button type="button" data-m="rot0" data-v="'+k.id+'" aria-pressed="'+(f.rot0===k.id)+'">'+esc(k.name)+'</button>'}).join('')+'</div><span class="hint">Danach wechselt es jeden Tag.</span>':'')+'</div>':'')+
       '<div class="fld"><span class="lbl">Wann</span>'+(one()?'':'<div class="seg"><button type="button" data-m="rep" data-v="0" aria-pressed="'+(!f.repeat)+'">Einmalig</button><button type="button" data-m="rep" data-v="1" aria-pressed="'+f.repeat+'">Jede Woche</button></div>')+
         (!one()&&f.repeat?dowBtns(f.days):'')+
         '<label class="lbl" for="e-date">'+(!one()&&f.repeat?'Ab dem':'Am')+'</label><input type="date" id="e-date" value="'+esc(f.date)+'"></div>'+
@@ -1196,10 +1216,18 @@ function openEntry(entry,presetDate,occ){
     else if(m==='tda'){f.todos.push({t:'',before:false});draw()}
     else if(m==='tdx'){f.todos.splice(+v,1);draw()}
     else if(m==='tdv'){f.todos[+v].before=!f.todos[+v].before;draw()}
-    else if(m==='kind'){f.kind=v;draw()}
+    else if(m==='kind'){f.kind=v;if(v==='termin'&&f.share){f.share=null;f.persons=[]}draw()}
+    else if(m==='share'){
+      var kd=data.people.filter(function(p){return p.role==='kind'}).map(function(p){return p.id});
+      if(f.share===v){f.share=null;f.persons=[]}
+      else{f.share=v;f.persons=kd.slice();if(v==='rot'&&!f.rot0)f.rot0=kd[0];if(!f.touched)f.points=1}
+      draw();
+    }
+    else if(m==='rot0'){f.rot0=v;draw()}
     else if(m==='pick'){f.pick=!f.pick;draw()}
     else if(m==='icon'){f.icon=v;f.pick=false;draw()}
     else if(m==='person'){
+      if(f.share){f.share=null;f.persons=[]}
       if(entry)f.persons=[v];else toggleIn2(f.persons,v);
       if(!f.touched&&f.kind==='aufgabe'){f.points=f.persons.some(function(id){return person(id).role==='kind'})?1:0}
       draw();
@@ -1223,8 +1251,11 @@ function openEntry(entry,presetDate,occ){
       if(!can())return;
       var base={kind:f.kind,title:f.title.trim(),icon:f.icon,time:f.time||'',end:f.kind==='termin'?(f.end||''):'',place:f.kind==='termin'?f.place.trim():'',schoolOnly:f.school,points:f.kind==='aufgabe'?f.points:0,todos:f.kind==='termin'?f.todos.filter(function(t){return t.t.trim()}).map(function(t){return {t:t.t.trim(),before:!!t.before,icon:/tasche|rucksack|pack/i.test(t.t)?'🎒':'✅'}}):[],
         days:(!one()&&f.repeat)?f.days.slice():[],date:(!one()&&f.repeat)?null:f.date,start:(!one()&&f.repeat)?f.date:null};
+      if(f.share&&f.kind==='aufgabe'){var wh=data.people.filter(function(p){return p.role==='kind'}).map(function(p){return p.id});base.share=f.share;base.who=wh;base.anchor=todayS();base.rot0=Math.max(0,wh.indexOf(f.rot0));f.persons=[wh[0]]}
+      else{base.share=null;base.who=null;base.anchor=null;base.rot0=null}
       if(entry&&one()){entry.skip=(entry.skip||[]).concat(f.occ);data.entries.push(Object.assign({id:uid(),personId:f.persons[0]},base))}
       else if(entry){var o=data.entries.filter(function(x){return x.id===entry.id})[0];Object.assign(o,base,{personId:f.persons[0]})}
+      else if(f.share&&f.kind==='aufgabe')data.entries.push(Object.assign({id:uid(),personId:f.persons[0]},base));
       else f.persons.forEach(function(pid){data.entries.push(Object.assign({id:uid(),personId:pid},base))});
       save();closeModal();render();
     }
@@ -1739,7 +1770,7 @@ document.addEventListener('click',function(e){
   }
   else if(a==='new')openEntry(null,date);
   else if(a==='edit'){var en=findEntry(id,date);if(en&&en.derived){var par=data.entries.filter(function(x){return x.id===en.parent})[0];if(par)openEntry(par,null,en.occ)}else if(en)openEntry(en,null,date)}
-  else if(a==='tick'){var en2=findEntry(id,date);if(en2)toggleEntry(en2,date,e)}
+  else if(a==='tick'){var en2=findEntry(id,date);if(en2&&en2.share&&b.dataset.pid)en2=Object.assign({},en2,{personId:b.dataset.pid});if(en2)toggleEntry(en2,date,e)}
   else if(a==='routine')openRoutineSheet(id,date);
   else if(a==='step'){var r=data.routines.filter(function(x){return x.id===id})[0];if(r)toggleStep(r,date,Number(b.dataset.i),e)}
   else if(a==='routines')openRoutines();
